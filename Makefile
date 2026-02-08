@@ -6,7 +6,8 @@ SRC = ft_printf.c \
 	  unsigned_format.c \
 	  hexa_format.c \
 	  pointer_format.c \
-	  percent_format.c
+	  percent_format.c \
+	  int_len.c
 
 LIBFTFLAGS = -Llibft
 LIBFT = -llibft

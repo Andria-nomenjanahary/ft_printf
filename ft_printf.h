@@ -22,5 +22,6 @@ int		unsigned_format(unsigned int nbr);
 int		hexa_format(long n, int uppercase);
 int		pointer_format(void *v);
 int		percent_format(char c);
+long	int_len(long n);
 
 #endif

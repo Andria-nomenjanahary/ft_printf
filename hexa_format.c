@@ -34,5 +34,5 @@ int	hexa_format(long n, int uppercase)
 	if (n >= 16)
 		hexa_format(n / 16, uppercase);
 	hexa_format_conversion(n % 16, uppercase);
-	return (1);
+	return (int_len(n));
 }

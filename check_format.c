@@ -11,11 +11,11 @@
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include "libft/libft.h"
 
 static int	libft_functions(char c, va_list args)
 {
-	char *notnull;
+	char	*notnull;
+	int		numb;
 
 	if (!args)
 		return (0);
@@ -37,8 +37,14 @@ static int	libft_functions(char c, va_list args)
 	}
 	if (c == 'd' || c == 'i')
 	{
+		numb = va_arg(args, int);
+		if (!numb)
+		{
+			ft_putstr_fd("(null)", 1);
+			return (6);
+		}
 		ft_putnbr_fd(va_arg(args, int), 1);
-		return (1);
+		return (int_len(numb));
 	}
 	return (0);
 }

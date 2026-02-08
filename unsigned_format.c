@@ -21,11 +21,11 @@ int	unsigned_format(unsigned int nbr)
 	if (nbr < 0)
 	{
 		ft_putnbr_fd(int_max, 1);
-		return (1);
+		return (int_len(int_max));
 	}
 	if (nbr >= 10)
 		unsigned_format(nbr / 10);
 	c = (nbr % 10) + '0';
 	ft_putchar_fd(c, 1);
-	return (1);
+	return (int_len(nbr));
 }

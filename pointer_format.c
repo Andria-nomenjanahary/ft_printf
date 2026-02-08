@@ -19,10 +19,10 @@ int	pointer_format(void *ptr)
 	if (!ptr)
 	{
 		ft_putstr_fd("0x0", 1);
-		return (0);
+		return (3);
 	}
 	ft_putstr_fd("0x", 1);
 	addr = (unsigned long)ptr;
 	hexa_format(addr, 0);
-	return (1);
+	return (int_len(addr));
 }
