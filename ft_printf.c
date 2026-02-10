@@ -6,39 +6,34 @@
 /*   By: yvoandri <yvoandri@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 07:14:40 by yvoandri          #+#    #+#             */
-/*   Updated: 2026/02/06 11:29:31 by yvoandri         ###   ########.fr       */
+/*   Updated: 2026/02/10 13:24:23 by yvoandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include "libft/libft.h"
 
 int	ft_printf(const char *format, ...)
 {
-	int		i;
-	int		count;
 	va_list	args;
-	char	*symboles;
+	int		count;
 
-	i = 0;
-	count = 0;
 	va_start(args, format);
-	symboles = "cspdiuxX%";
-	while (format[i])
+	count = 0;
+	while (*format)
 	{
-		if (format[i] == '%' && format[i + 1])
+		if (*format == '%' && *(format + 1))
 		{
-			if (!ft_strchr(symboles, format[i + 1]))
-				return (-1);
-			count += check_format(format[i + 1], args);
-			i += 2;
+			format++;
+			count += check_format(*format, args);
 		}
 		else
 		{
-			ft_putchar_fd((char)format[i], 1);
-			i++;
+			write(1, format, 1);
+			count++;
 		}
+		format++;
 	}
 	va_end(args);
 	return (count);
 }
+

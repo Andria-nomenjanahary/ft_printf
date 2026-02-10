@@ -6,9 +6,9 @@ SRC = ft_printf.c \
 	  unsigned_format.c \
 	  hexa_format.c \
 	  pointer_format.c \
-	  percent_format.c \
-	  int_len.c
-
+	  int_len.c \
+	  ft_printf_utils.c \
+	  hexa_format.c
 LIBFTFLAGS = -Llibft
 LIBFT = -llibft
 
@@ -19,7 +19,8 @@ all: $(NAME) libft
 libft:
 	$(MAKE) -C libft
 
-$(NAME): $(OBJ)
+$(NAME):  libft $(OBJ)
+	cp libft/libft.a $(NAME) 
 	ar rcs $(NAME) $(OBJ)
 
 %.o: %c ft_printf.h

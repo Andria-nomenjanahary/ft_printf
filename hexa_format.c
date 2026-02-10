@@ -6,33 +6,22 @@
 /*   By: yvoandri <yvoandri@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 11:29:50 by yvoandri          #+#    #+#             */
-/*   Updated: 2026/02/08 15:53:03 by yvoandri         ###   ########.fr       */
+/*   Updated: 2026/02/09 13:40:09 by yvoandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static void	hexa_format_conversion(long n, int uppercase)
+void	hexa_format(size_t n, int uppercase)
 {
-	char	*num;
-	char	*upal; 
-	char	*lowal;
+	char	*base;
 
- 	num = "0123456789";
-	upal = "ABCDEF";
-	lowal = "abcdef";
-	if (n < 10)
-		ft_putchar_fd(num[n], 1);
-	else if (uppercase)
-		ft_putchar_fd(upal[n - 10], 1);
+	if (uppercase)
+		base = "0123456789ABCDEF";
 	else
-		ft_putchar_fd(lowal[n - 10], 1);
-}
-
-int	hexa_format(long n, int uppercase)
-{
+		base = "0123456789abcdef";
 	if (n >= 16)
 		hexa_format(n / 16, uppercase);
-	hexa_format_conversion(n % 16, uppercase);
-	return (int_len(n));
+	write(1, &base[n % 16], 1);
 }
+

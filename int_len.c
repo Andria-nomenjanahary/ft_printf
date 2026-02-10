@@ -6,13 +6,13 @@
 /*   By: yvoandri <yvoandri@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 17:35:36 by yvoandri          #+#    #+#             */
-/*   Updated: 2026/02/08 17:35:36 by yvoandri         ###   ########.fr       */
+/*   Updated: 2026/02/09 19:15:16 by yvoandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-long	int_len(long n)
+unsigned long	int_len(long n)
 {
-	long	len;
+	unsigned long	len;
 
 	len = 0;
 	if (n <= 0)
