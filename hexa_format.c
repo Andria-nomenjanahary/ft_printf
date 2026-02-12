@@ -6,7 +6,7 @@
 /*   By: yvoandri <yvoandri@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 11:29:50 by yvoandri          #+#    #+#             */
-/*   Updated: 2026/02/09 13:40:09 by yvoandri         ###   ########.fr       */
+/*   Updated: 2026/02/10 14:19:22 by yvoandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,4 +24,3 @@ void	hexa_format(size_t n, int uppercase)
 		hexa_format(n / 16, uppercase);
 	write(1, &base[n % 16], 1);
 }
-

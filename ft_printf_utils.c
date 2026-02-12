@@ -6,7 +6,7 @@
 /*   By: yvoandri <yvoandri@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/09 13:17:12 by yvoandri          #+#    #+#             */
-/*   Updated: 2026/02/09 19:29:31 by yvoandri         ###   ########.fr       */
+/*   Updated: 2026/02/10 14:19:00 by yvoandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,10 +36,10 @@ long	ft_putnbr_and_count(int n)
 	return (len);
 }
 
-int ft_putstr_and_count(char *s)
+int	ft_putstr_and_count(char *s)
 {
 	int	len;
-	
+
 	len = ft_strlen(s);
 	ft_putstr_fd(s, 1);
 	return (len);
