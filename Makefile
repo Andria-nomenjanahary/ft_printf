@@ -9,8 +9,6 @@ SRC = ft_printf.c \
 	  int_len.c \
 	  ft_printf_utils.c \
 	  hexa_format.c
-LIBFTFLAGS = -Llibft
-LIBFT = -llibft
 
 OBJ = $(SRC:.c=.o)
 
@@ -24,7 +22,7 @@ $(NAME):  libft $(OBJ)
 	ar rcs $(NAME) $(OBJ)
 
 %.o: %c ft_printf.h
-	$(CC) $(CCFLAGS) -c $< -o $@ $(LIBFTFLAGS) $(LIBFT)
+	$(CC) $(CCFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)

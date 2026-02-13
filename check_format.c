@@ -6,7 +6,7 @@
 /*   By: yvoandri <yvoandri@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 11:32:02 by yvoandri          #+#    #+#             */
-/*   Updated: 2026/02/10 14:02:18 by yvoandri         ###   ########.fr       */
+/*   Updated: 2026/02/10 14:39:22 by yvoandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,20 +49,16 @@ static int	libft_functions(char c, va_list args)
 	return (0);
 }
 
-int	check_format(char c, va_list args)
+static int	hexa_pointer_functions(char c, va_list args)
 {
-	int		count;
 	void	*notzero;
-	
-	count = libft_functions(c, args);
-	if (count)
-		return (count);
+
 	if (c == 'u')
 		return (unsigned_format(va_arg(args, unsigned int)));
 	if (c == 'x')
-		return (ft_puthex_and_count((size_t)va_arg(args, unsigned int),0));
+		return (ft_puthex_and_count((size_t)va_arg(args, unsigned int), 0));
 	if (c == 'X')
-		return (ft_puthex_and_count((size_t)va_arg(args, unsigned int),1));
+		return (ft_puthex_and_count((size_t)va_arg(args, unsigned int), 1));
 	if (c == 'p')
 	{
 		notzero = va_arg(args, void *);
@@ -73,6 +69,20 @@ int	check_format(char c, va_list args)
 		}
 		return (pointer_format(notzero));
 	}
+	return (0);
+}
+
+int	check_format(char c, va_list args)
+{
+	int	count_libft;
+	int	count_hexptr;
+
+	count_libft = libft_functions(c, args);
+	count_hexptr = hexa_pointer_functions(c, args);
+	if (count_libft)
+		return (count_libft);
+	if (count_hexptr)
+		return (count_hexptr);
 	if (c == '%')
 	{
 		ft_putchar_fd('%', 1);

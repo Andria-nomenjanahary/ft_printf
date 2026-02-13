@@ -23,7 +23,8 @@ int	ft_printf(const char *format, ...)
 	count = 0;
 	while (*format)
 	{
-		
+		if (!format)
+			return (-1);
 		if (*format == '%' && *(format + 1))
 		{
 			if (ft_strchr(symboles, *(format + 1)))

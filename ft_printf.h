@@ -6,13 +6,12 @@
 /*   By: yvoandri <yvoandri@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/06 07:36:54 by yvoandri          #+#    #+#             */
-/*   Updated: 2026/02/10 14:02:42 by yvoandri         ###   ########.fr       */
+/*   Updated: 2026/02/10 14:20:30 by yvoandri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PRINTF_H
-#define FT_PRINTF_H
-
+# define FT_PRINTF_H
 # include "libft/libft.h"
 # include <stdarg.h>
 # include <stddef.h>
